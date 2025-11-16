@@ -1,0 +1,7 @@
+{
+  "name": "finanzas-poli",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
