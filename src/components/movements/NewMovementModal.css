@@ -1,0 +1,104 @@
+.modal-content {
+  padding: 8px 0;
+}
+
+.form-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 20px;
+}
+
+.form-item ion-label {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.form-item ion-input,
+.form-item ion-select,
+.form-item ion-button {
+  width: 100%;
+}
+
+.error-message {
+  color: var(--ion-color-danger);
+  font-size: 12px;
+  margin-top: 4px;
+  margin-left: 16px;
+}
+
+.form-item .error {
+  --border-color: var(--ion-color-danger);
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.save-button {
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cancel-button {
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-size: 16px;
+}
+
+.date-picker-popover {
+  --width: 85vw;
+  --max-width: 350px;
+}
+
+.date-picker-popover::part(content) {
+  width: 85vw !important;
+  max-width: 350px !important;
+  padding: 12px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+.date-picker-datetime {
+  width: 100%;
+  font-size: 16px;
+  --font-size: 16px;
+}
+
+.date-picker-datetime::part(calendar-day) {
+  font-size: 15px !important;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 2px;
+}
+
+.date-picker-datetime::part(calendar-day-selected) {
+  font-size: 15px !important;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 2px;
+}
+
+.date-picker-datetime::part(calendar-month-year) {
+  font-size: 17px !important;
+  font-weight: 600;
+}
+
+.date-picker-datetime::part(month-year-button) {
+  font-size: 17px !important;
+  font-weight: 600;
+  padding: 8px;
+}
+
+.date-picker-datetime::part(calendar-day-today) {
+  font-size: 15px !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+

@@ -1,0 +1,306 @@
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: 50vh;
+}
+
+.movements-container {
+  padding: 16px;
+}
+
+.filters-card {
+  margin-bottom: 16px;
+  width: auto;
+}
+
+.filter-icon {
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.filter-item {
+  margin-bottom: 16px;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+.filter-item:last-child {
+  margin-bottom: 0;
+}
+
+.date-filter-item {
+  --min-height: 60px;
+}
+
+.category-filter-item {
+  --min-height: 60px;
+}
+
+.category-select {
+  width: 100%;
+  font-size: 16px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+}
+
+.category-select::part(icon) {
+  opacity: 1;
+}
+
+ion-popover {
+  --width: 85vw;
+  --max-width: 350px;
+}
+
+ion-popover::part(content) {
+  width: 85vw !important;
+  max-width: 350px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+ion-popover ion-list {
+  padding: 8px 0;
+  min-width: 200px;
+}
+
+ion-popover ion-item {
+  --min-height: 48px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  font-size: 16px;
+}
+
+.date-picker-button {
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  font-size: 16px;
+  min-height: 48px;
+  width: 100%;
+}
+
+.date-picker-popover {
+  --width: 85vw;
+  --max-width: 350px;
+}
+
+.date-picker-popover::part(content) {
+  width: 85vw !important;
+  max-width: 350px !important;
+  padding: 12px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+.date-picker-datetime {
+  width: 100%;
+  font-size: 16px;
+  --font-size: 16px;
+}
+
+.date-picker-datetime::part(calendar-day) {
+  font-size: 15px !important;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 2px;
+}
+
+.date-picker-datetime::part(calendar-day-selected) {
+  font-size: 15px !important;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 2px;
+}
+
+.date-picker-datetime::part(calendar-month-year) {
+  font-size: 17px !important;
+  font-weight: 600;
+}
+
+.date-picker-datetime::part(month-year-button) {
+  font-size: 17px !important;
+  font-weight: 600;
+  padding: 8px;
+}
+
+.date-picker-datetime::part(time-button) {
+  font-size: 16px !important;
+  padding: 8px;
+}
+
+.date-picker-datetime::part(calendar-day-today) {
+  font-size: 15px !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.clear-filters-button {
+  margin-top: 16px;
+}
+
+.summary-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.summary-section ion-chip {
+  flex: 1;
+  min-width: 140px;
+  justify-content: center;
+}
+
+.movements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.movement-card {
+  margin: 0;
+  border-left: 4px solid;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.movement-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.movement-card.income {
+  border-left-color: #2dd36f;
+}
+
+.movement-card.expense {
+  border-left-color: #eb445a;
+}
+
+.movement-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.movement-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.movement-type-icon {
+  flex-shrink: 0;
+}
+
+.movement-type-icon ion-icon {
+  font-size: 32px;
+}
+
+.movement-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.movement-details h3 {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ion-color-dark);
+}
+
+.movement-date {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  color: var(--ion-color-medium);
+}
+
+.movement-description {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  color: var(--ion-color-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.movement-amount {
+  flex-shrink: 0;
+}
+
+.amount {
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.amount.income {
+  color: #2dd36f;
+}
+
+.amount.expense {
+  color: #eb445a;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ion-color-medium);
+}
+
+.empty-state ion-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 16px;
+}
+
+ion-fab {
+  z-index: 1000;
+}
+
+ion-fab-button {
+  --background: var(--ion-color-primary);
+  --background-activated: var(--ion-color-primary-shade);
+  --color: white;
+  width: 56px;
+  height: 56px;
+}
+
+@media (max-width: 576px) {
+  .movement-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .movement-amount {
+    width: 100%;
+    text-align: right;
+  }
+
+  .summary-section {
+    flex-direction: column;
+  }
+
+  .summary-section ion-chip {
+    width: 100%;
+  }
+}
+

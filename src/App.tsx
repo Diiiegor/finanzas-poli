@@ -1,8 +1,13 @@
 import { IonApp, IonRouterOutlet, IonSplitPane, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { Redirect, Route } from 'react-router-dom';
+import { Route } from 'react-router-dom';
+import Login from './pages/login/Login';
+import ProtectedRoute from './components/ProtectedRoute';
 import Menu from './components/Menu';
-import Page from './pages/Page';
+import Home from './pages/home/Home';
+import Movements from './pages/movements/Movements';
+import Categories from './pages/categories/Categories';
+import Goals from './pages/goals/Goals';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -26,10 +31,8 @@ import '@ionic/react/css/display.css';
  * For more info, please see:
  * https://ionicframework.com/docs/theming/dark-mode
  */
-
 /* import '@ionic/react/css/palettes/dark.always.css'; */
-/* import '@ionic/react/css/palettes/dark.class.css'; */
-import '@ionic/react/css/palettes/dark.system.css';
+ import '@ionic/react/css/palettes/dark.class.css'; 
 
 /* Theme variables */
 import './theme/variables.css';
@@ -40,17 +43,22 @@ const App: React.FC = () => {
   return (
     <IonApp>
       <IonReactRouter>
-        <IonSplitPane contentId="main">
-          <Menu />
-          <IonRouterOutlet id="main">
-            <Route path="/" exact={true}>
-              <Redirect to="/folder/Inbox" />
-            </Route>
-            <Route path="/folder/:name" exact={true}>
-              <Page />
-            </Route>
-          </IonRouterOutlet>
-        </IonSplitPane>
+        <IonRouterOutlet id="main">
+          <Route path="/login" exact={true}>
+            <Login />
+          </Route>
+          <ProtectedRoute>
+            <IonSplitPane contentId="main-content">
+              <Menu />
+              <IonRouterOutlet id="main-content">
+                <Route path="/" exact={true} component={Home} />
+                <Route path="/movements" exact={true} component={Movements} />
+                <Route path="/categories" exact={true} component={Categories} />
+                <Route path="/goals" exact={true} component={Goals} />
+              </IonRouterOutlet>
+            </IonSplitPane>
+          </ProtectedRoute>
+        </IonRouterOutlet>
       </IonReactRouter>
     </IonApp>
   );

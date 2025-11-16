@@ -4,14 +4,26 @@ import {
   IonItem,
   IonLabel,
   IonList,
-  IonListHeader,
   IonMenu,
   IonMenuToggle,
-  IonNote,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonAvatar,
 } from '@ionic/react';
-
-import { useLocation } from 'react-router-dom';
-import { archiveOutline, archiveSharp, bookmarkOutline, heartOutline, heartSharp, mailOutline, mailSharp, paperPlaneOutline, paperPlaneSharp, trashOutline, trashSharp, warningOutline, warningSharp } from 'ionicons/icons';
+import { useLocation, useHistory } from 'react-router-dom';
+import {
+  homeOutline,
+  homeSharp,
+  logOutOutline,
+  personOutline,
+  listOutline,
+  listSharp,
+  cashSharp,
+  cashOutline,
+  trendingUpOutline
+} from 'ionicons/icons';
+import { logout } from '../services/authService';
 import './Menu.css';
 
 interface AppPage {
@@ -23,59 +35,77 @@ interface AppPage {
 
 const appPages: AppPage[] = [
   {
-    title: 'Inbox',
-    url: '/folder/Inbox',
-    iosIcon: mailOutline,
-    mdIcon: mailSharp
+    title: 'Inicio',
+    url: '/',
+    iosIcon: homeOutline,
+    mdIcon: homeSharp
   },
   {
-    title: 'Outbox',
-    url: '/folder/Outbox',
-    iosIcon: paperPlaneOutline,
-    mdIcon: paperPlaneSharp
+    title: 'Movimientos',
+    url: '/movements',
+    iosIcon: cashOutline,
+    mdIcon: cashSharp
   },
   {
-    title: 'Favorites',
-    url: '/folder/Favorites',
-    iosIcon: heartOutline,
-    mdIcon: heartSharp
+    title: 'Categorías',
+    url: '/categories',
+    iosIcon: listOutline,
+    mdIcon: listSharp
   },
   {
-    title: 'Archived',
-    url: '/folder/Archived',
-    iosIcon: archiveOutline,
-    mdIcon: archiveSharp
+    title: 'Metas',
+    url: '/goals',
+    iosIcon: trendingUpOutline,
+    mdIcon: trendingUpOutline
   },
-  {
-    title: 'Trash',
-    url: '/folder/Trash',
-    iosIcon: trashOutline,
-    mdIcon: trashSharp
-  },
-  {
-    title: 'Spam',
-    url: '/folder/Spam',
-    iosIcon: warningOutline,
-    mdIcon: warningSharp
-  }
 ];
-
-const labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];
 
 const Menu: React.FC = () => {
   const location = useLocation();
+  const history = useHistory();
+
+  const handleLogout = async () => {
+    console.log('Logging out');
+    await logout();
+    history.replace('/login');
+  };
 
   return (
-    <IonMenu contentId="main" type="overlay">
+    <IonMenu contentId="main-content" type="overlay">
+      <IonHeader>
+        <IonToolbar>
+          <IonTitle>Menú</IonTitle>
+        </IonToolbar>
+      </IonHeader>
       <IonContent>
-        <IonList id="inbox-list">
-          <IonListHeader>Inbox</IonListHeader>
-          <IonNote>hi@ionicframework.com</IonNote>
+        <div className="menu-header">
+          <IonAvatar className="menu-avatar">
+            <IonIcon icon={personOutline} size="large" />
+          </IonAvatar>
+          <IonLabel className="menu-user-label">
+            <h2>Finanzas Poli</h2>
+            <p>Usuario</p>
+          </IonLabel>
+        </div>
+
+        <IonList>
           {appPages.map((appPage, index) => {
+            const isSelected = location.pathname === appPage.url;
             return (
               <IonMenuToggle key={index} autoHide={false}>
-                <IonItem className={location.pathname === appPage.url ? 'selected' : ''} routerLink={appPage.url} routerDirection="none" lines="none" detail={false}>
-                  <IonIcon aria-hidden="true" slot="start" ios={appPage.iosIcon} md={appPage.mdIcon} />
+                <IonItem
+                  className={isSelected ? 'selected' : ''}
+                  routerLink={appPage.url}
+                  routerDirection="none"
+                  lines="none"
+                  detail={false}
+                >
+                  <IonIcon
+                    aria-hidden="true"
+                    slot="start"
+                    ios={appPage.iosIcon}
+                    md={appPage.mdIcon}
+                  />
                   <IonLabel>{appPage.title}</IonLabel>
                 </IonItem>
               </IonMenuToggle>
@@ -83,14 +113,23 @@ const Menu: React.FC = () => {
           })}
         </IonList>
 
-        <IonList id="labels-list">
-          <IonListHeader>Labels</IonListHeader>
-          {labels.map((label, index) => (
-            <IonItem lines="none" key={index}>
-              <IonIcon aria-hidden="true" slot="start" icon={bookmarkOutline} />
-              <IonLabel>{label}</IonLabel>
+        <IonList>
+          <IonMenuToggle>
+            <IonItem
+              button
+              onClick={handleLogout}
+              lines="none"
+              detail={false}
+              className="logout-item"
+            >
+              <IonIcon
+                aria-hidden="true"
+                slot="start"
+                icon={logOutOutline}
+              />
+              <IonLabel>Cerrar Sesión</IonLabel>
             </IonItem>
-          ))}
+          </IonMenuToggle>
         </IonList>
       </IonContent>
     </IonMenu>
